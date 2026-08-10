@@ -153,24 +153,24 @@ export default function About({ onBackToPortfolio, onOpenResume }: AboutProps) {
           </div>
 
           {/* Quick Meta Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs font-mono">
-            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
-              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Education</span>
-              <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">B.E. Computer Engineering</span>
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-2 text-[10px] sm:text-xs font-mono">
+            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-2 sm:p-3 bg-[#FAFAFA] dark:bg-[#212124]">
+              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[8px] sm:text-[9px] mb-1">Education</span>
+              <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">B.E. Computer Eng.</span>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
-              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Current Focus</span>
-              <span className="font-semibold text-[#FF4B00] flex items-center gap-1.5">
+            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-2 sm:p-3 bg-[#FAFAFA] dark:bg-[#212124]">
+              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[8px] sm:text-[9px] mb-1">Current Focus</span>
+              <span className="font-semibold text-[#FF4B00] flex items-center gap-1">
                 PM Fellow @ NextLeap
-                <span className="relative flex h-1.5 w-1.5">
+                <span className="relative flex h-1 w-1 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
+                  <span className="relative inline-flex rounded-full h-1 w-1 bg-[#FF4B00]"></span>
                 </span>
               </span>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
-              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Location Base</span>
-              <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">Pune, India (Open to travel)</span>
+            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-2 sm:p-3 bg-[#FAFAFA] dark:bg-[#212124]">
+              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[8px] sm:text-[9px] mb-1">Location Base</span>
+              <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">Pune, India</span>
             </div>
           </div>
         </div>
