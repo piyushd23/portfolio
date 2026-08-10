@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { X, Printer, Download, MapPin, Mail, ExternalLink, Calendar, GraduationCap } from "lucide-react";
-import { EXPERIENCES, PROJECTS, SKILLS_DESIGN, SKILLS_ENGINEERING, SKILLS_PRODUCT } from "../data";
+import { EXPERIENCES, PROJECTS, SKILLS_DESIGN, SKILLS_ENGINEERING, SKILLS_PRODUCT, CERTIFICATIONS } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 
 interface ResumeModalProps {
@@ -149,6 +149,30 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                     <span className="text-xs font-mono text-[#6B6B6B] dark:text-[#A1A1AA]">Pune, India</span>
                     <p className="text-xs font-mono text-[#FF4B00]">Jul 2022 - Jun 2026</p>
                   </div>
+                </div>
+              </section>
+
+              {/* Certifications & Fellowships */}
+              <section className="mb-6">
+                <h2 className="text-xs font-mono font-bold tracking-widest text-[#111111] dark:text-[#FAFAFA] uppercase border-b border-[#E5E5E5] dark:border-[#2E2E30] pb-1 mb-2.5">
+                  Certifications & Fellowships
+                </h2>
+                <div className="space-y-3">
+                  {CERTIFICATIONS.map((cert, idx) => (
+                    <div key={idx} className="flex justify-between items-start text-sm">
+                      <div>
+                        <h3 className="font-semibold text-[#111111] dark:text-[#FAFAFA]">
+                          {cert.issuer}
+                        </h3>
+                        <p className="text-xs text-[#6B6B6B] dark:text-[#A1A1AA]">
+                          {cert.title} {cert.active && "— Active"}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs font-mono text-[#FF4B00]">{cert.duration}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
 

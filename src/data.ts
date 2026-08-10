@@ -1,4 +1,4 @@
-import { ExperienceItem, ProjectItem, EducationItem } from "./types";
+import { ExperienceItem, ProjectItem, EducationItem, CertificationItem } from "./types";
 
 export const EDUCATIONS: EducationItem[] = [
   {
@@ -32,7 +32,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     company: "Wyreflow Technologies",
     role: "Product Management Intern",
-    duration: "Jun 2026 – Present",
+    duration: "Jun 2026 – Aug 2026",
     location: "Pune, India",
     description: "Spearheading product lifecycle management and UX strategy for an AI-backed hiring platform.",
     bulletPoints: [
@@ -247,5 +247,15 @@ export const ACHIEVEMENTS = [
     desc: "Built an AI-based face proctoring and real-time speech analysis system in 24 hours.",
     category: "AI & Development",
     highlight: "Secured ₹10,000 Cash Prize"
+  }
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: "Product Manager Fellow",
+    issuer: "NextLeap",
+    duration: "Aug 2026 – Nov 2026",
+    active: true,
+    description: "Rigorous product management training program focusing on user research, product teardowns, roadmapping, and PRD formulation."
   }
 ];

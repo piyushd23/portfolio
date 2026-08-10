@@ -33,3 +33,11 @@ export interface ProjectItem {
   toolsUsed: string[];
   isCaseStudy?: boolean;
 }
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  duration: string;
+  description?: string;
+  active?: boolean;
+}

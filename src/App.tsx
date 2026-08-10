@@ -80,7 +80,7 @@ export default function App() {
   }, [lenisInstance, selectedProject]);
 
   const handleOpenResume = () => {
-    window.open("https://drive.google.com/file/d/1WAQ5oWj_sf6EWVve1ycCsa7cQM5u7C3J/view?usp=drive_link", "_blank", "noopener,noreferrer");
+    window.open("https://drive.google.com/file/d/11rIfDGSzOLxL2NgTY_f90bWjfhitwWFi/view?usp=sharing", "_blank", "noopener,noreferrer");
   };
 
   // Helper to scroll to hash target safely with DOM retries
