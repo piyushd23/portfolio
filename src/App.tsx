@@ -5,6 +5,7 @@ import Work from "./components/Work";
 import DesignShowcase from "./components/DesignShowcase";
 import Workflow from "./components/Workflow";
 import Experience from "./components/Experience";
+import Fellowship from "./components/Fellowship";
 import Skills from "./components/Skills";
 import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
@@ -248,6 +249,8 @@ export default function App() {
                 <Workflow />
                 
                 <Experience />
+                
+                <Fellowship />
                 
                 <Skills />
                 

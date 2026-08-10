@@ -34,10 +34,11 @@ export interface ProjectItem {
   isCaseStudy?: boolean;
 }
 
-export interface CertificationItem {
+export interface FellowshipItem {
   title: string;
-  issuer: string;
+  cohort: string;
   duration: string;
   description?: string;
+  bulletPoints?: string[];
   active?: boolean;
 }

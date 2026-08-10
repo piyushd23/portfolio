@@ -1,4 +1,4 @@
-import { ExperienceItem, ProjectItem, EducationItem, CertificationItem } from "./types";
+import { ExperienceItem, ProjectItem, EducationItem, FellowshipItem } from "./types";
 
 export const EDUCATIONS: EducationItem[] = [
   {
@@ -250,12 +250,17 @@ export const ACHIEVEMENTS = [
   }
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+export const FELLOWSHIPS: FellowshipItem[] = [
   {
     title: "Product Manager Fellow",
-    issuer: "NextLeap",
+    cohort: "NextLeap",
     duration: "Aug 2026 – Nov 2026",
     active: true,
-    description: "Rigorous product management training program focusing on user research, product teardowns, roadmapping, and PRD formulation."
+    description: "Rigorous product management fellowship focused on core PM skills, including user research, product teardowns, prioritization, and roadmapping.",
+    bulletPoints: [
+      "Conducting extensive user research and teardowns for consumer and enterprise products to analyze design patterns and usability friction.",
+      "Developing prioritized feature roadmaps based on RICE framework metrics and translating user needs into comprehensive Product Requirement Documents (PRDs).",
+      "Formulating product growth strategies, engagement loops, and go-to-market (GTM) frameworks to maximize product adoption."
+    ]
   }
 ];

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { X, Printer, Download, MapPin, Mail, ExternalLink, Calendar, GraduationCap } from "lucide-react";
-import { EXPERIENCES, PROJECTS, SKILLS_DESIGN, SKILLS_ENGINEERING, SKILLS_PRODUCT, CERTIFICATIONS } from "../data";
+import { EXPERIENCES, PROJECTS, SKILLS_DESIGN, SKILLS_ENGINEERING, SKILLS_PRODUCT, FELLOWSHIPS } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 
 interface ResumeModalProps {
@@ -152,32 +152,44 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                 </div>
               </section>
 
-              {/* Certifications & Fellowships */}
+              {/* Fellowships */}
               <section className="mb-6">
                 <h2 className="text-xs font-mono font-bold tracking-widest text-[#111111] dark:text-[#FAFAFA] uppercase border-b border-[#E5E5E5] dark:border-[#2E2E30] pb-1 mb-2.5">
-                  Certifications & Fellowships
+                  Fellowships & Programs
                 </h2>
                 <div className="space-y-3">
-                  {CERTIFICATIONS.map((cert, idx) => (
+                  {FELLOWSHIPS.map((fellow, idx) => (
                     <div 
                       key={idx} 
-                      className={`flex justify-between items-start text-sm p-2 sm:p-3 rounded-lg border transition-all ${
-                        cert.active 
+                      className={`text-sm p-3 rounded-lg border transition-all ${
+                        fellow.active 
                           ? "border-[#FF4B00]/20 bg-[#FF4B00]/[0.02] dark:bg-[#FF4B00]/[0.04]" 
                           : "border-transparent"
                       }`}
                     >
-                      <div>
-                        <h3 className={`font-semibold ${cert.active ? "text-[#FF4B00]" : "text-[#111111] dark:text-[#FAFAFA]"}`}>
-                          {cert.issuer}
-                        </h3>
-                        <p className="text-xs text-[#6B6B6B] dark:text-[#A1A1AA]">
-                          {cert.title} {cert.active && "— Active Focus"}
-                        </p>
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h3 className={`font-semibold ${fellow.active ? "text-[#FF4B00]" : "text-[#111111] dark:text-[#FAFAFA]"}`}>
+                            {fellow.cohort}
+                          </h3>
+                          <p className="text-xs text-[#6B6B6B] dark:text-[#A1A1AA]">
+                            {fellow.title} {fellow.active && "— Active Focus"}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-xs font-mono text-[#FF4B00] font-semibold">{fellow.duration}</p>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-xs font-mono text-[#FF4B00] font-semibold">{cert.duration}</p>
-                      </div>
+                      
+                      {fellow.bulletPoints && fellow.bulletPoints.length > 0 && (
+                        <ul className="mt-2.5 space-y-1.5 pl-4 list-disc text-xs text-[#374151] dark:text-[#D1D5DB]">
+                          {fellow.bulletPoints.map((bp, bIdx) => (
+                            <li key={bIdx} className="leading-relaxed">
+                              {bp}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   ))}
                 </div>

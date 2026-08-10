@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { EXPERIENCES, EDUCATIONS, CERTIFICATIONS } from "../data";
-import { Briefcase, GraduationCap, Calendar, MapPin, Award } from "lucide-react";
+import { EXPERIENCES, EDUCATIONS } from "../data";
+import { Briefcase, GraduationCap, Calendar, MapPin } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function Experience() {
-  const [activeTab, setActiveTab] = useState<"work" | "education" | "certifications">("work");
+  const [activeTab, setActiveTab] = useState<"work" | "education">("work");
 
   return (
     <section className="py-14 sm:py-20 border-b border-[#E5E5E5] dark:border-[#222222]" id="experience">
@@ -16,18 +16,16 @@ export default function Experience() {
         <div className="flex items-center gap-2" id="experience-header">
           {activeTab === "work" ? (
             <Briefcase className="w-5 h-5 text-[#FF4B00]" />
-          ) : activeTab === "education" ? (
-            <GraduationCap className="w-5 h-5 text-[#FF4B00]" />
           ) : (
-            <Award className="w-5 h-5 text-[#FF4B00]" />
+            <GraduationCap className="w-5 h-5 text-[#FF4B00]" />
           )}
           <h2 className="text-xl sm:text-2xl font-semibold text-[#111111] dark:text-[#FAFAFA]" id="experience-title">
-            {activeTab === "work" ? "Experience" : activeTab === "education" ? "Education" : "Certifications"}
+            {activeTab === "work" ? "Experience" : "Education"}
           </h2>
         </div>
 
         {/* Sliding Tab Toggle slider */}
-        <div className="relative flex p-1 bg-[#F3F4F6] dark:bg-[#1A1A1C] rounded-xl border border-[#E5E5E5] dark:border-[#2E2E30] w-full sm:w-[450px]" id="experience-toggle-root">
+        <div className="relative flex p-1 bg-[#F3F4F6] dark:bg-[#1A1A1C] rounded-xl border border-[#E5E5E5] dark:border-[#2E2E30] w-full sm:w-[340px]" id="experience-toggle-root">
           <button
             onClick={() => setActiveTab("work")}
             className={`relative z-10 flex-1 px-4 py-2 text-xs font-mono font-medium tracking-tight duration-200 flex items-center justify-center gap-1.5 rounded-lg cursor-pointer transition-colors ${
@@ -50,31 +48,16 @@ export default function Experience() {
             Education
           </button>
 
-          <button
-            onClick={() => setActiveTab("certifications")}
-            className={`relative z-10 flex-1 px-4 py-2 text-xs font-mono font-medium tracking-tight duration-200 flex items-center justify-center gap-1.5 rounded-lg cursor-pointer transition-colors ${
-              activeTab === "certifications" ? "text-[#111111] dark:text-[#FAFAFA]" : "text-[#6B6B6B] dark:text-[#A1A1AA]"
-            }`}
-            id="toggle-certifications-tab"
-          >
-            <Award className="w-3.5 h-3.5" />
-            <span>Certifications</span>
-            <span className="relative flex h-1.5 w-1.5 ml-0.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
-            </span>
-          </button>
-
           {/* Animated Slider Tracker overlay */}
           <motion.div
             className="absolute top-1 bottom-1 bg-white dark:bg-[#2C2C2E] rounded-lg shadow-xs border border-black/[0.04] dark:border-white/[0.04]"
             initial={false}
             animate={{
-              left: activeTab === "work" ? "4px" : activeTab === "education" ? "calc(33.333% + 1px)" : "calc(66.666% - 2px)",
-              width: "calc(33.333% - 6px)",
+              left: activeTab === "work" ? "4px" : "calc(50% - 2px)",
+              width: "calc(50% - 2px)",
             }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            style={{ width: "calc(33.333% - 6px)" }}
+            style={{ width: "calc(50% - 2px)" }}
           />
         </div>
       </div>
@@ -172,7 +155,7 @@ export default function Experience() {
               );
               })}
             </motion.div>
-          ) : activeTab === "education" ? (
+          ) : (
             <motion.div
               key="education-history"
               initial={{ opacity: 0, y: 10 }}
@@ -241,67 +224,6 @@ export default function Experience() {
                   )}
                 </div>
               ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="certifications-history"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="relative border-l border-[#E5E5E5] dark:border-[#2E2E30] ml-3 pl-6 sm:pl-8 space-y-12"
-              id="certifications-timeline"
-            >
-              {CERTIFICATIONS.map((cert, idx) => {
-                const isOngoing = cert.active || cert.duration.toLowerCase().includes("present");
-                return (
-                  <div key={idx} className="relative group transition-all duration-200" id={`certification-entry-${idx}`}>
-                    {/* Bullet node dot */}
-                    {isOngoing ? (
-                      <div className="absolute -left-[32px] sm:-left-[40px] top-1 w-3.5 h-3.5 rounded-full bg-[#FF4B00] border border-[#FF4B00] z-10 flex items-center justify-center">
-                        <span className="absolute w-full h-full rounded-full bg-[#FF4B00]/40 animate-ping pointer-events-none" />
-                      </div>
-                    ) : (
-                      <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-white dark:bg-[#161618] border border-[#E5E5E5] dark:border-[#2E2E30] group-hover:border-[#FF4B00] group-hover:bg-[#FF4B00] transition-colors duration-250 z-10"></div>
-                    )}
-
-                    {/* Header Title Information */}
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                      <div className="flex flex-wrap items-baseline gap-1.5 text-[15px]">
-                        <span className={`font-semibold text-[16px] transition-colors duration-150 ${isOngoing ? "text-[#FF4B00]" : "text-[#111111] dark:text-[#FAFAFA] group-hover:text-[#FF4B00]"}`} id={`cert-issuer-${idx}`}>
-                          {cert.issuer}
-                        </span>
-                      </div>
-                      
-                      {/* Duration */}
-                      <div className="flex items-center gap-1.5 text-xs text-[#6B6B6B] dark:text-[#A1A1AA] font-mono shrink-0" id={`cert-duration-${idx}`}>
-                        <Calendar className="w-3.5 h-3.5 text-[#6B6B6B]/75 dark:text-[#A1A1AA]/75" />
-                        <span>{cert.duration}</span>
-                      </div>
-                    </div>
-
-                    {/* Certification Role/Title line */}
-                    <div className="flex flex-wrap items-center gap-2 mb-2 text-sm text-[#374151] dark:text-[#E5E7EB] font-medium" id={`cert-title-${idx}`}>
-                      <span>{cert.title}</span>
-                      {isOngoing && (
-                        <>
-                          <span className="text-[#6B6B6B] dark:text-[#A1A1AA] text-xs">·</span>
-                          <span className="text-xs font-mono bg-[#FF4B00]/5 dark:bg-[#FF4B00]/10 text-[#FF4B00] px-2 py-0.5 rounded-full font-semibold">
-                            Active
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    {/* Description */}
-                    {cert.description && (
-                      <p className="text-[#6B6B6B] dark:text-[#A1A1AA] text-sm sm:text-[14.5px] leading-relaxed font-normal mb-3 max-w-2xl">
-                        {cert.description}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
             </motion.div>
           )}
         </AnimatePresence>
