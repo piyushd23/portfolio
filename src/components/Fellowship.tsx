@@ -58,50 +58,49 @@ export default function Fellowship() {
             <motion.div
               key={idx}
               variants={itemVariants}
-              className="relative border border-[#E5E5E5] dark:border-[#222222] bg-[#FAFAFA]/40 dark:bg-[#1A1A1C]/20 p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:border-[#FF4B00]/30 hover:shadow-[0_12px_30px_rgba(255,75,0,0.04)]"
+              className="relative transition-all duration-200"
               id={`fellowship-item-${idx}`}
             >
-              {/* Pulsing ongoing status header badge */}
-              {isOngoing && (
-                <div className="absolute top-6 right-6 flex items-center gap-1.5 bg-[#FF4B00]/5 dark:bg-[#FF4B00]/10 px-2.5 py-1 rounded-full border border-[#FF4B00]/10">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#FF4B00] uppercase tracking-wider">Active Focus</span>
-                </div>
-              )}
-
               {/* Fellowship Meta Info */}
-              <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 mb-4 pr-24">
-                <div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#FAFAFA] mb-1">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#111111] dark:text-[#FAFAFA]">
                     {fellow.title}
                   </h3>
+                  <span className="text-gray-300 dark:text-gray-700 text-xs select-none">•</span>
                   <div className="flex items-center gap-1.5 text-xs text-[#FF4B00] font-medium uppercase tracking-wider font-mono">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{fellow.cohort}</span>
                   </div>
+                  {isOngoing && (
+                    <span className="inline-flex items-center gap-1 bg-[#FF4B00]/5 dark:bg-[#FF4B00]/10 px-2 py-0.5 rounded-full border border-[#FF4B00]/10 text-[9px] font-mono font-bold text-[#FF4B00] uppercase tracking-wider">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
+                      </span>
+                      <span>Active Focus</span>
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 text-xs text-[#6B6B6B] dark:text-[#A1A1AA] font-mono shrink-0">
-                  <Calendar className="w-3.5 h-3.5" />
+                  <Calendar className="w-3.5 h-3.5 animate-pulse" />
                   <span>{fellow.duration}</span>
                 </div>
               </div>
 
               {/* Description */}
               {fellow.description && (
-                <p className="text-sm sm:text-[14.5px] text-[#6B6B6B] dark:text-[#A1A1AA] leading-relaxed mb-5 max-w-3xl">
+                <p className="text-sm sm:text-[14.5px] text-[#6B6B6B] dark:text-[#A1A1AA] leading-relaxed mb-4 max-w-3xl">
                   {fellow.description}
                 </p>
               )}
 
               {/* Bullet Details */}
               {fellow.bulletPoints && fellow.bulletPoints.length > 0 && (
-                <ul className="space-y-3 max-w-3xl border-t border-[#E5E5E5]/40 dark:border-[#222222]/40 pt-5">
+                <ul className="space-y-2 max-w-3xl pl-1">
                   {fellow.bulletPoints.map((bp, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#374151] dark:text-[#E5E7EB] leading-relaxed">
+                    <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#374151] dark:text-[#E5E7EB] leading-relaxed">
                       <span className="text-[#FF4B00] font-serif font-black select-none mt-0.5">•</span>
                       <span>{bp}</span>
                     </li>
