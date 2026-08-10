@@ -36,8 +36,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Pune, India",
     description: "Spearheading product lifecycle management and UX strategy for an AI-backed hiring platform.",
     bulletPoints: [
-      "Driving end-to-end product workflows for a hiring platform, conducting user research and synthesizing insights into prioritized feature roadmaps and go-to-market strategies.",
-      "Owning UX design for key recruiter and candidate flows, translating research findings into wireframes and prototypes that align user needs with business objectives."
+      "Drive end-to-end product lifecycle for a hiring platform conducting user research, synthesizing insights, and translating them into prioritized feature roadmaps and go-to-market strategies.",
+      "Own UX design for recruiter and candidate flows, translating research into wireframes and prototypes that balance user needs with business objectives."
     ],
     technologies: ["Figma", "Jira", "Mixpanel", "UX Strategy", "Agile"]
   },
