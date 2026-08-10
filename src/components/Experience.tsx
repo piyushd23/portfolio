@@ -58,7 +58,11 @@ export default function Experience() {
             id="toggle-certifications-tab"
           >
             <Award className="w-3.5 h-3.5" />
-            Certifications
+            <span>Certifications</span>
+            <span className="relative flex h-1.5 w-1.5 ml-0.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
+            </span>
           </button>
 
           {/* Animated Slider Tracker overlay */}

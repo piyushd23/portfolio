@@ -192,6 +192,20 @@ export default function Hero({ onOpenResume, onGoToAbout }: HeroProps) {
             </div>
             <span className="text-[#374151] dark:text-[#E5E7EB] font-medium">Open to Work</span>
           </div>
+
+          {/* Currently Doing */}
+          <div 
+            className="flex items-center gap-1.5 text-[#6B6B6B] dark:text-[#A1A1AA]" 
+            id="hero-current-activity"
+          >
+            <div className="w-3.5 flex justify-center shrink-0">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/40 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4B00]"></span>
+              </span>
+            </div>
+            <span>Currently: <strong className="text-[#111111] dark:text-[#FAFAFA] font-medium">Product Manager Fellow</strong> at <span className="text-[#FF4B00] font-semibold">NextLeap</span></span>
+          </div>
         </motion.div>
 
         {/* Scroll Down Indicator */}

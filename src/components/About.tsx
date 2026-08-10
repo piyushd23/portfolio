@@ -153,10 +153,20 @@ export default function About({ onBackToPortfolio, onOpenResume }: AboutProps) {
           </div>
 
           {/* Quick Meta Stats */}
-          <div className="grid grid-cols-2 gap-4 pt-2 text-xs font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs font-mono">
             <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
               <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Education</span>
               <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">B.E. Computer Engineering</span>
+            </div>
+            <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
+              <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Current Focus</span>
+              <span className="font-semibold text-[#FF4B00] flex items-center gap-1.5">
+                PM Fellow @ NextLeap
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B00]/60 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF4B00]"></span>
+                </span>
+              </span>
             </div>
             <div className="border border-[#E5E5E5] dark:border-[#222222] rounded-xl p-3 bg-[#FAFAFA] dark:bg-[#212124]">
               <span className="block text-[#6B6B6B] dark:text-[#A1A1AA] uppercase tracking-wider text-[9px] mb-1">Location Base</span>
@@ -174,7 +184,7 @@ export default function About({ onBackToPortfolio, onOpenResume }: AboutProps) {
             Let's build something functional.
           </h3>
           <p className="text-xs sm:text-sm text-[#6B6B6B] dark:text-[#A1A1AA]">
-            I'm currently reviewing roles in Product Design, UX, and APM portfolios.
+            Currently a PM Fellow at NextLeap & actively reviewing opportunities in Product Design, UX, and APM.
           </p>
         </div>
         

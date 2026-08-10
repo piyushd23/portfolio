@@ -159,17 +159,24 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                 </h2>
                 <div className="space-y-3">
                   {CERTIFICATIONS.map((cert, idx) => (
-                    <div key={idx} className="flex justify-between items-start text-sm">
+                    <div 
+                      key={idx} 
+                      className={`flex justify-between items-start text-sm p-2 sm:p-3 rounded-lg border transition-all ${
+                        cert.active 
+                          ? "border-[#FF4B00]/20 bg-[#FF4B00]/[0.02] dark:bg-[#FF4B00]/[0.04]" 
+                          : "border-transparent"
+                      }`}
+                    >
                       <div>
-                        <h3 className="font-semibold text-[#111111] dark:text-[#FAFAFA]">
+                        <h3 className={`font-semibold ${cert.active ? "text-[#FF4B00]" : "text-[#111111] dark:text-[#FAFAFA]"}`}>
                           {cert.issuer}
                         </h3>
                         <p className="text-xs text-[#6B6B6B] dark:text-[#A1A1AA]">
-                          {cert.title} {cert.active && "— Active"}
+                          {cert.title} {cert.active && "— Active Focus"}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-mono text-[#FF4B00]">{cert.duration}</p>
+                        <p className="text-xs font-mono text-[#FF4B00] font-semibold">{cert.duration}</p>
                       </div>
                     </div>
                   ))}
