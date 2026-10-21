@@ -103,6 +103,26 @@ export const PROJECTS: ProjectItem[] = [
     isCaseStudy: false
   },
   {
+    id: "voxora",
+    name: "Voxora",
+    description: "An AI customer review intelligence engine and Model Context Protocol (MCP) action pipeline with human-in-the-loop governance.",
+    longDescription: "Voxora is an enterprise AI review intelligence platform and Model Context Protocol (MCP) action pipeline. Built to bridge the gap between unstructured voice-of-customer feedback and executive product execution, Voxora ingests high-volume reviews across Google Play and Apple App Store (500 to 5,000+ volume), clusters feedback into core friction themes (SIP failures, NAV delays, KYC friction, fee confusion), diagnoses root causes with verbatim customer citations, and generates executive pulse memos with regulatory SEBI compliance guidance. It integrates a dedicated Model Context Protocol (FastMCP) server with human-in-the-loop (HITL) authorization gates to safely dispatch RFC-822 email drafts, synchronized Google Docs briefings, and structured governance audit logs.",
+    tags: ["FastAPI", "Python", "Model Context Protocol", "FastMCP", "Multi-Provider AI"],
+    link: "https://github.com/piyushd23/voxora",
+    timeline: "Shipped 2026",
+    myRole: "Lead AI Engineer & Product Architect",
+    toolsUsed: ["FastAPI", "Python", "FastMCP", "Model Context Protocol", "Google Gemini 2.0 Flash", "Anthropic Claude", "OpenAI GPT-4o", "App Store Scrapers", "REST APIs", "Pydantic"],
+    challenge: "Product and CX teams receive thousands of noisy customer reviews weekly. Manually parsing this volume causes delayed defect detection and missed compliance risks (such as SEBI regulatory fee confusion). Furthermore, connecting autonomous LLMs directly to outbound corporate tools (team emails, executive docs) risks unverified hallucinated actions without governance.",
+    solution: "Architected an end-to-end 5-phase intelligence platform featuring parallel Google Play and Apple App Store review scraping, semantic cluster analysis with direct verbatim quote mapping, and multi-provider LLM synthesis with zero-storage runtime token management (Gemini, Claude, OpenAI, Grok). Built a standardized Model Context Protocol (FastMCP) server over JSON-RPC stdio with a strict Human-in-the-Loop (HITL) authorization gate. Phase 5 execution remains strictly locked until explicit user approval, safely triggering synchronized Google Doc briefings, RFC-822 formatted team email drafts, and structured governance audit logs.",
+    keyInsights: [
+      "Model Context Protocol (MCP) Governance: Enforced stdio JSON-RPC approval gates that completely eliminate unauthorized automated tool actions while automating document synchronization and draft generation.",
+      "Multi-Provider AI Fallback Engine: Unified LLM client dynamically routes between Gemini 2.0 Flash, Claude 3.5 Haiku, GPT-4o-mini, and Grok-2 with automated key sanitization and runtime-only memory retention.",
+      "Actionable Semantic Friction Clustering: Automatically detects high-impact themes (SIP failure spikes, NAV settlement delays, fee misconceptions) with SEBI regulatory citation matching and verbatim customer quotes."
+    ],
+    isCaseStudy: false
+  },
+
+  {
     id: "chomp-ai",
     name: "Chomp AI",
     description: "Defined product vision and UX strategy for an AI-powered food discovery app — from competitive benchmarking to interactive Figma prototype.",
@@ -248,7 +268,7 @@ export const SKILLS_PRODUCT = [
 ];
 
 export const SKILLS_ENGINEERING = [
-  "Swift", "macOS (AppKit)", "React.js", "Flutter", "Python", "FastAPI", "Node.js", "Firebase", 
+  "Swift", "macOS (AppKit)", "Model Context Protocol (MCP)", "React.js", "Flutter", "Python", "FastAPI", "Node.js", "Firebase", 
   "Figma", "Framer", "Webflow", "SQL", "MongoDB", "REST APIs"
 ];
 

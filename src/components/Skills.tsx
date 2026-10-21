@@ -9,6 +9,7 @@ import { motion } from "motion/react";
 
 // Map each skill name to its corresponding icon with custom colors
 const SKILL_ICONS: Record<string, { icon: any; color: string }> = {
+  "Model Context Protocol (MCP)": { icon: Cpu, color: "text-[#FF4B00]" },
   "Swift": { icon: Zap, color: "text-[#F05138]" },
   "macOS (AppKit)": { icon: Layout, color: "text-[#111111] dark:text-[#FAFAFA]" },
   "React.js": { icon: Atom, color: "text-[#61DAFB]" },
