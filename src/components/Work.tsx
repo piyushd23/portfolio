@@ -2,6 +2,7 @@ import { ProjectItem } from "../types";
 import { PROJECTS } from "../data";
 import { ArrowRight, ArrowUpRight, FolderKanban, Github } from "lucide-react";
 import { motion } from "motion/react";
+import xcloseLogo from "../assets/images/xclose_logo.png";
 import chompLogo from "../assets/images/chomp_logo.png";
 import routewiseLogo from "../assets/images/routewise_logo.png";
 import biopayLogo from "../assets/images/biopay_logo.png";
@@ -33,6 +34,7 @@ export default function Work({ onSelectProject, onViewMore }: WorkProps) {
   };
 
   const chompAi = PROJECTS.find((p) => p.id === "chomp-ai");
+  const xclose = PROJECTS.find((p) => p.id === "xclose");
   const routewise = PROJECTS.find((p) => p.id === "routewise");
   const biopay = PROJECTS.find((p) => p.id === "biopay");
   const accentify = PROJECTS.find((p) => p.id === "accentify");
@@ -110,6 +112,75 @@ export default function Work({ onSelectProject, onViewMore }: WorkProps) {
                 >
                   View Case Study
                   <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* CARD: XClose (Native macOS Utility) */}
+        {xclose && (
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -4, boxShadow: "0 10px 25px -8px rgba(0,0,0,0.04)" }}
+            className="group flex flex-col md:flex-row bg-[#FAF9F6]/40 dark:bg-[#1E1E21]/60 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 rounded-2xl overflow-hidden transition-all duration-300 w-full min-h-[180px]"
+            id="project-card-xclose"
+          >
+            {/* Visual Graphic Left: XClose Logo Image */}
+            <div className="w-full md:w-[35%] bg-white dark:bg-[#1C1C1E] flex items-center justify-center shrink-0 relative overflow-hidden select-none border-b md:border-b-0 md:border-r border-black/[0.03] dark:border-white/[0.04] p-4 min-h-[160px] md:min-h-0">
+              <img 
+                src={xcloseLogo} 
+                alt="XClose Logo" 
+                className="w-full h-full object-contain max-h-[115px] scale-[1.08] transition-transform duration-300 group-hover:scale-[1.15]"
+              />
+            </div>
+
+            {/* Content Details Right */}
+            <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
+              <div>
+                {/* Differentiator Badge */}
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 dark:bg-[#252528] text-gray-600 dark:text-zinc-400 border border-gray-200/60 dark:border-zinc-850">
+                    macOS System Utility
+                  </span>
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF4B00]/5 text-[#FF4B00] border border-[#FF4B00]/15">
+                    Universal Binary
+                  </span>
+                </div>
+                <h4 className="text-base sm:text-lg font-semibold text-[#111111] dark:text-[#FAFAFA] leading-tight mb-1">
+                  {xclose.name}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#6B6B6B] dark:text-[#A1A1AA] leading-relaxed font-normal">
+                  {xclose.description}
+                </p>
+              </div>
+
+              {/* Action CTA Buttons */}
+              <div className="flex flex-wrap items-center gap-3 mt-4">
+                <button
+                  onClick={() => onSelectProject(xclose)}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#FF4B00] hover:bg-[#FF4B00]/5 border border-[#FF4B00] px-3 py-1.5 rounded-lg transition-colors cursor-pointer bg-transparent"
+                >
+                  View Details
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <a
+                  href={xclose.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-gray-700 dark:text-zinc-300 hover:text-[#FF4B00] hover:bg-[#FF4B00]/5 border border-gray-300 dark:border-zinc-700 hover:border-[#FF4B00] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  GitHub
+                </a>
+                <a
+                  href="https://piyushd23.github.io/XClose/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-gray-700 dark:text-zinc-300 hover:text-[#FF4B00] hover:bg-[#FF4B00]/5 border border-gray-300 dark:border-zinc-700 hover:border-[#FF4B00] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  Website
                 </a>
               </div>
             </div>

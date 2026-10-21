@@ -84,6 +84,25 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "xclose",
+    name: "XClose for macOS",
+    description: "A high-performance native macOS menu-bar utility ensuring the window red close button quits the application, matching ⌘Q.",
+    longDescription: "On macOS, clicking the red close button on a window typically closes only that window while leaving the parent process running in the background. Completely terminating applications requires explicit Command-Q or manual menu exits, leaving hidden orphan processes that consume battery and memory. XClose is a lightweight, zero-telemetry native menu-bar utility built in Swift and SwiftUI/AppKit that deterministically intercepts window close events via low-level event taps and macOS Accessibility APIs, cleanly terminating applications without sending unhandled POSIX kill signals.",
+    tags: ["Swift", "macOS", "AppKit", "Accessibility APIs", "CGEvent"],
+    link: "https://github.com/piyushd23/XClose",
+    timeline: "Shipped 2026",
+    myRole: "Creator & Systems Engineer",
+    toolsUsed: ["Swift 5.9+", "AppKit", "SwiftUI", "CoreGraphics", "macOS Accessibility (AXUIElement)", "Sparkle 2", "XCTest"],
+    challenge: "Intercepting window actions system-wide in macOS without kernel extensions, code injection, or triggering high battery/CPU drain is notoriously complex. Challenges included distinguishing real window close buttons from web page or tab close buttons, preventing race conditions or UI lockups when target apps freeze, avoiding accidental quits on panels/dialogs, preserving Option-click native bypass, and ensuring seamless safe termination without data loss.",
+    solution: "Engineered an event-driven session CGEvent tap on a dedicated thread paired with deterministic Accessibility (AXUIElement) hit-testing. Created a 4-step validation pipeline: modifier prechecks (Option-click bypass), window-server hit-testing (CGWindowList without screen recording perms), title-bar boundary filtering, and authoritative AXUIElement attribute verification. Implemented strict 150ms per-query IPC timeouts with a 5s penalty box for hung apps, Launch-at-Login via SMAppService, EdDSA-signed Sparkle 2 updates, and a modular architecture with 47 unit tests for pure core logic.",
+    keyInsights: [
+      "Zero Telemetry & Local-First: Pure native binary with zero network footprint aside from optional Sparkle release checks, running at <0.1% CPU baseline.",
+      "Deterministic Window-Server Hit-Testing: Window ownership derived from CGWindowListCopyWindowInfo and validated against Accessibility element hierarchy, preventing false positives on web tabs or dialog buttons.",
+      "Safe App Termination: Invokes NSRunningApplication.terminate() rather than SIGKILL, preserving native unsaved document prompts and confirmation dialogs."
+    ],
+    isCaseStudy: false
+  },
+  {
     id: "chomp-ai",
     name: "Chomp AI",
     description: "Defined product vision and UX strategy for an AI-powered food discovery app — from competitive benchmarking to interactive Figma prototype.",
@@ -229,7 +248,7 @@ export const SKILLS_PRODUCT = [
 ];
 
 export const SKILLS_ENGINEERING = [
-  "React.js", "Flutter", "Python", "FastAPI", "Node.js", "Firebase", 
+  "Swift", "macOS (AppKit)", "React.js", "Flutter", "Python", "FastAPI", "Node.js", "Firebase", 
   "Figma", "Framer", "Webflow", "SQL", "MongoDB", "REST APIs"
 ];
 

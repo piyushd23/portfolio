@@ -8,6 +8,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 
 // Import logos
+import xcloseLogo from "../assets/images/xclose_logo.png";
 import chompLogo from "../assets/images/chomp_logo.png";
 import routewiseLogo from "../assets/images/routewise_logo.png";
 import biopayLogo from "../assets/images/biopay_logo.png";
@@ -47,6 +48,16 @@ export default function ProjectsPage({ onBackToHome, onSelectProject }: Projects
   // Helper to get visual logo/gradient for each project
   const getProjectVisual = (id: string, name: string) => {
     switch (id) {
+      case "xclose":
+        return (
+          <div className="w-full bg-white dark:bg-[#1C1C1E] flex items-center justify-center shrink-0 relative overflow-hidden select-none p-4 h-[160px]">
+            <img 
+              src={xcloseLogo} 
+              alt={name} 
+              className="h-full w-full object-contain max-h-[110px] scale-[1.08] transition-transform duration-300 group-hover:scale-[1.15]" 
+            />
+          </div>
+        );
       case "chomp-ai":
         return (
           <div className="w-full bg-white dark:bg-[#1C1C1E] flex items-center justify-center shrink-0 relative overflow-hidden select-none p-4 h-[160px]">
