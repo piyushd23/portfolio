@@ -105,7 +105,7 @@ export default function AboutSection({ onGoToDetailedAbout }: AboutSectionProps)
             {/* The portrait headshot in its original full colors (no grayscale classes) */}
             <img
               src={piyushPortrait}
-              alt="Piyush Deshmukh"
+              alt="Piyush Shriram Deshmukh"
               className="w-full h-full object-cover pointer-events-none rounded-2xl"
               style={{
                 transform: "translateZ(20px)",
@@ -150,7 +150,7 @@ export default function AboutSection({ onGoToDetailedAbout }: AboutSectionProps)
           </h3>
           
           <p className="text-sm sm:text-[15px] text-[#6B6B6B] dark:text-[#A1A1AA] leading-relaxed font-normal max-w-xl mb-6">
-            I design and ship digital experiences by aligning user needs, business goals, and engineering efficiency. Spanning UX research, rapid prototyping, and hands-on React/Flutter development, I focus on turning complex workflows into elegant, seamless, and high-impact software.
+            I'm Piyush Shriram Deshmukh, an Associate Product Manager and product designer from Pune. I design and ship digital experiences by aligning user needs, business goals, and engineering efficiency. Spanning UX research, rapid prototyping, and hands-on React/Flutter development, I focus on turning complex workflows into elegant, seamless, and high-impact software.
           </p>
           
           <div>

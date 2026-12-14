@@ -163,7 +163,7 @@ export default function Contact() {
         {/* Footer division bar */}
         <motion.div variants={itemVariants} className="pt-8 sm:pt-12 border-t border-[#E5E5E5] dark:border-[#222222] flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-3">
           <p className="text-xs font-mono text-[#6B6B6B] dark:text-[#A1A1AA]" id="footer-copyright">
-            © 2026 Piyush Deshmukh · Pune, India
+            © 2026 Piyush Shriram Deshmukh · Pune, India
           </p>
           <span className="text-[11px] font-mono text-[#6B6B6B]/75 dark:text-[#A1A1AA]/75" id="footer-stamp">
             Designed for impact · Engineered for scale
