@@ -110,7 +110,7 @@ export default function Hero({ onOpenResume, onGoToAbout }: HeroProps) {
         >
           Hi, I'm{" "}
           <span className="font-semibold text-[#111111] dark:text-[#FAFAFA]">
-            Piyush
+            Piyush Deshmukh
           </span>
           .
         </motion.h1>

@@ -117,7 +117,7 @@ export default function Contact() {
           <motion.a
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            href="https://linkedin.com/in/piyush-deshmukh-54bb92265"
+            href="https://www.linkedin.com/in/piyushdeshmukh2304/"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 text-xs font-mono font-medium text-[#6B6B6B] dark:text-[#A1A1AA] hover:text-[#FF4B00] border border-[#E5E5E5] dark:border-[#222222] hover:border-[#FF4B00]/40 dark:hover:border-[#FF4B00]/40 rounded-lg p-2.5 px-3.5 bg-transparent hover:bg-[#FF4B00]/5 dark:hover:bg-[#FF4B00]/5 transition-colors duration-150"

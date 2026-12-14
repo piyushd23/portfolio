@@ -103,7 +103,7 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                     </a>
                   </div>
                   <div className="flex items-center sm:justify-end gap-3 pt-1">
-                    <a href="https://linkedin.com/in/piyush-deshmukh-54bb92265" target="_blank" rel="noreferrer" className="hover:text-[#FF4B00] hover:underline inline-flex items-center gap-0.5">
+                    <a href="https://www.linkedin.com/in/piyushdeshmukh2304/" target="_blank" rel="noreferrer" className="hover:text-[#FF4B00] hover:underline inline-flex items-center gap-0.5">
                       LinkedIn <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                     <span>·</span>
