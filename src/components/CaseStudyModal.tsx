@@ -194,6 +194,29 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                     View on GitHub
                   </a>
                   
+                  {project.id === "wintab" && (
+                    <>
+                      <a
+                        href="https://piyushd23.github.io/WinTab/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#FF4B00] hover:text-[#E54100] px-4.5 py-2.5 rounded-lg border border-[#FF4B00]/25 hover:border-[#FF4B00] transition-colors duration-150 cursor-pointer"
+                      >
+                        Official Website
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                      <a
+                        href="https://github.com/piyushd23/WinTab/releases/download/v1.4.0/WinTab-1.4.0.dmg"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 px-4.5 py-2.5 rounded-lg border border-emerald-500/25 hover:border-emerald-500 transition-colors duration-150 cursor-pointer"
+                      >
+                        Download .dmg
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </>
+                  )}
+
                   {project.id === "xclose" && (
                     <>
                       <a

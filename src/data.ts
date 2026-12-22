@@ -84,6 +84,25 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "wintab",
+    name: "WinTab for macOS",
+    description: "A native Windows-style Option+Tab window switcher for macOS that cycles through individual Dock app windows in most-recently-used order.",
+    longDescription: "macOS Command+Tab switches between applications rather than individual windows, making it slow to jump between multiple open documents, terminals, or browser windows. WinTab brings a fast, native Option+Tab window switcher to macOS 13+ with zero external dependencies and zero telemetry. Built in Swift and AppKit, it tracks window focus in real time, supports live ScreenCaptureKit window previews on macOS 14+, lets you close windows (W) or quit apps (Q) directly from the switcher, supports drag-and-drop hover-to-focus, and ships as a Universal Binary with an in-app GitHub Releases updater.",
+    tags: ["Swift", "macOS", "AppKit", "Accessibility APIs", "ScreenCaptureKit"],
+    link: "https://github.com/piyushd23/WinTab",
+    timeline: "Shipped 2026",
+    myRole: "Creator & Systems Engineer",
+    toolsUsed: ["Swift 5.9+", "AppKit", "SwiftUI", "CoreGraphics", "macOS Accessibility (AXUIElement)", "ScreenCaptureKit", "Swift Testing"],
+    challenge: "Building a reliable system-wide window switcher using only public macOS APIs requires handling multi-Space window visibility, filtering out menu-bar and background clutter, capturing live window thumbnails without storing data on disk, and keeping keyboard event interception responsive even when target apps hang.",
+    solution: "Architected an event-driven window discovery and MRU recency engine powered by CGEvent taps, Accessibility (AXUIElement) inspection, and asynchronous off-main-thread window scanning. Added a pure-logic filter engine that restricts cards to Dock-visible (.regular) apps, in-memory ScreenCaptureKit previews, customizable shortcuts with system conflict detection, drag-and-drop hover-to-focus, and 105+ unit tests using Swift Testing.",
+    keyInsights: [
+      "Privacy-First & Zero Telemetry: Runs 100% locally with zero analytics; optional daily release check fetches only GitHub Releases metadata and verifies code signatures before updating.",
+      "Dock-Only Window Clarity: Filters out menu-bar-only and background agents so only applications with real windows in the Dock appear in the switcher.",
+      "Full Keyboard & Drag Workflow: Supports Option+Tab MRU cycling, arrow navigation, W/Q window closing and app quitting, and 0.5s hover-to-raise during drag-and-drop."
+    ],
+    isCaseStudy: false
+  },
+  {
     id: "xclose",
     name: "XClose for macOS",
     description: "A high-performance native macOS menu-bar utility ensuring the window red close button quits the application, matching ⌘Q.",
